@@ -1,0 +1,9 @@
+{
+  "frontend": {
+    "install": "make frontend_install",
+    "start": "make frontend_start",
+    "test": "make frontend_sample_tests",
+    "port": 5000,
+    "preview": true
+  }
+}
