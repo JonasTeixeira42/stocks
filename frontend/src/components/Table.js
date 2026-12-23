@@ -2,15 +2,9 @@ import React from "react";
 import { useSelector } from "react-redux";
 
 export default function Table(props) {
-  const { stock, handleRemove } = props;
+  const { stock, handleRemove, index } = props;
 
-  const portfolio = useSelector((state) => state.counter.value);
   const marketStocks = useSelector((state) => state.stock.value);
-
-  const index =
-    props.index !== undefined
-      ? props.index
-      : portfolio.findIndex((item) => item.company === stock.company);
 
   const liveStock = marketStocks.find((item) => item.company === stock.company);
 

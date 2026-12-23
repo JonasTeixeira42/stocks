@@ -16,7 +16,7 @@ export default function StockCard(props) {
   };
 
   const handleDecrement = () => {
-    if (quantity < 0) {
+    if (quantity <= 0) {
       return;
     }
 

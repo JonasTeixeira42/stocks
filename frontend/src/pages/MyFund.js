@@ -1,6 +1,5 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { formatBRL } from "../utils/formatCurrency";
 
 export default function MyFund() {
   const value = useSelector((state) => state.counter.value);

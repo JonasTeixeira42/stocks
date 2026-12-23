@@ -5,7 +5,6 @@ import { setStock, setQuantity } from "../app/counterSlice";
 
 export default function Form(props) {
   const [input, setInput] = useState(0);
-  const [error, setError] = useState("");
 
   const dispatch = useDispatch();
   const value = useSelector((state) => state.counter.value);
@@ -16,12 +15,20 @@ export default function Form(props) {
     //implement sell functionality
     // add or substact the value in user funds, add an alert if user try to sell more than the stock he owns
     if (input > quantity) {
-      setError("You cannot sell more stocks than you own.");
+      alert("You cannot sell more stocks than you own.");
 
       return;
     }
 
     const newQuantity = quantity - input;
+
+    if (newQuantity === 0) {
+      const newStock = value.filter((_, i) => i !== props.index);
+
+      dispatch(setStock(newStock));
+
+      return;
+    }
 
     dispatch(setQuantity({ index: props.index, quantity: newQuantity }));
 
@@ -29,16 +36,17 @@ export default function Form(props) {
   };
 
   const handleChange = (e) => {
-    if (e.target.value < 0) {
+    const amount = Number(e.target.value);
+
+    if (amount < 0) {
       return;
     }
 
-    setInput(e.target.value);
+    setInput(amount);
   };
 
   return (
     <>
-      {error && <p>{error}</p>}
       <h1>Company Name :- {value[props.index].company}</h1>
       <h1>Stocks Owned :- {quantity}</h1>
       <label>

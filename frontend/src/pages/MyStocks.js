@@ -1,10 +1,8 @@
 import React from "react";
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { setStock } from "../app/counterSlice";
+import { useSelector } from "react-redux";
 import Table from "../components/Table";
 import Form from "../components/Form";
-import { formatBRL } from "../utils/formatCurrency";
 
 export default function MyStocks() {
   const [form, setForm] = useState(0);
@@ -55,7 +53,7 @@ export default function MyStocks() {
                     index={index}
                     handleRemove={handleRemove}
                     data-testid={stock.company}
-                    key={stock.company}
+                    key={stock.index}
                   />
                 );
               })}

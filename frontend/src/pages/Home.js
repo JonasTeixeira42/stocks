@@ -6,7 +6,6 @@ import { changeData } from "../app/stockSlice";
 import { getStocks } from "../services/requests/stocks";
 
 export default function Home() {
-  // const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
 
   const data = useSelector((state) => state.stock.value);
@@ -16,32 +15,28 @@ export default function Home() {
     setSearch(e.target.value);
   };
 
-  // async function getData() {
-  //   //fetch stocks
-  // }
-
   useEffect(() => {
     let ignore = false;
 
-    const interval = setInterval(() => {
+    const fetchStocks = () => {
       getStocks().then((response) => {
         if (ignore) return;
 
-        const indexedStocks = response.stocks.map((stock, index) => ({
-          ...stock,
-          id: index,
-        }));
+        const stocks = response.stocks;
 
-        // setData(response.stocks);
-        dispatch(changeData(indexedStocks));
+        dispatch(changeData(stocks));
       });
-    }, 1000);
+    };
+
+    fetchStocks();
+
+    const interval = setInterval(fetchStocks, 1000);
 
     return () => {
       ignore = true;
       clearInterval(interval);
     };
-  }, []);
+  }, [dispatch]);
 
   return (
     <div>
@@ -69,16 +64,16 @@ export default function Home() {
             if (search == "") {
               return (
                 <StockCard
-                  key={value.company}
+                  key={value.id}
                   value={value}
                   data-testid={value.company}
                 />
               );
             } else {
-              if (value.company.toLowerCase().includes(search)) {
+              if (value.company.toLowerCase().includes(search.toLowerCase())) {
                 return (
                   <StockCard
-                    key={value.company}
+                    key={value.id}
                     value={value}
                     data-testid={value.company}
                   />
