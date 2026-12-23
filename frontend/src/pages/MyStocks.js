@@ -4,13 +4,17 @@ import { useSelector, useDispatch } from "react-redux";
 import { setStock } from "../app/counterSlice";
 import Table from "../components/Table";
 import Form from "../components/Form";
+import { formatBRL } from "../utils/formatCurrency";
 
 export default function MyStocks() {
   const [form, setForm] = useState(0);
   const [index, setIndex] = useState(0);
-  var sum = 0;
   const value = useSelector((state) => state.counter.value);
 
+  const sum = value.reduce(
+    (acc, stock) => acc + stock.quantity * stock.price,
+    0,
+  );
   const handleRemove = (i) => {
     setIndex(i);
     setForm(1);
@@ -45,14 +49,13 @@ export default function MyStocks() {
             </thead>
             <tbody>
               {value.map((stock, index) => {
-                sum += stock.quantity * stock.price;
                 return (
                   <Table
                     stock={stock}
                     index={index}
                     handleRemove={handleRemove}
                     data-testid={stock.company}
-                    key={index}
+                    key={stock.company}
                   />
                 );
               })}
@@ -61,7 +64,7 @@ export default function MyStocks() {
                 <td></td>
                 <td></td>
                 <td>
-                  Rs <span data-testid="totalPrice-MyStocks">{sum}</span>
+                  <span data-testid="totalPrice-MyStocks">{sum}</span>
                 </td>
                 <td></td>
                 <td></td>

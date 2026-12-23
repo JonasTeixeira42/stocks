@@ -1,57 +1,40 @@
 import React from "react";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addStock } from "../app/counterSlice";
+import { useSelector } from "react-redux";
 
-export default function StockCard(props) {
-  const [quantity, setQuantity] = useState(0);
-  const dispatch = useDispatch();
+export default function Table(props) {
+  const { stock, handleRemove } = props;
 
-  function disabled() {}
+  const portfolio = useSelector((state) => state.counter.value);
+  const marketStocks = useSelector((state) => state.stock.value);
 
-  // Increment button should increment the quantity while decrement button should decrement the quantity
-  //buy button should only be enabled if quantity is greater than 0 - compelete disabled function
-  // onClick buy button should add quatity using addstock function (already imported)
+  const index =
+    props.index !== undefined
+      ? props.index
+      : portfolio.findIndex((item) => item.company === stock.company);
+
+  const liveStock = marketStocks.find((item) => item.company === stock.company);
+
+  const currentPrice = liveStock ? liveStock.price : stock.price;
+  const boughtValue = stock.price * stock.quantity;
+  const currentValue = currentPrice * stock.quantity;
+
   return (
-    <div className="col-sm-4 mx-auto my-5">
-      <div className="card width bg-dark">
-        <div className="card-body text-light">
-          <h5
-            className="card-title"
-            data-testid={`${props.value.company}-stockcard`}
-          >
-            {props.value.company}
-          </h5>
-          <p className="card-text">Price :- {props.value.price}</p>
-          <p className="card-text">
-            Quantity :- <span data-testid="quantity">{quantity}</span>
-          </p>
-          <p className="card-text">
-            Total Value ={" "}
-            <span data-testid="totalPrice">{quantity * props.value.price}</span>
-          </p>
-          <button
-            className="btn btn-primary text-light mx-1"
-            data-testid="increment"
-          >
-            Increament
-          </button>
-          <button
-            className="btn btn-primary text-light mx-1"
-            disabled={disabled()}
-            data-testid="decrement"
-          >
-            Decrement
-          </button>
-          <button
-            className="btn btn-danger mx-auto my-3 buy"
-            disabled={disabled()}
-            data-testid="buy"
-          >
-            Buy
-          </button>
-        </div>
-      </div>
-    </div>
+    <tr data-testid={stock.company}>
+      <th scope="row">{index + 1}</th>
+      <td data-testid={`${stock.company}-name`}>{stock.company}</td>
+      <td>{stock.price}</td>
+      <td>{stock.quantity}</td>
+      <td>{boughtValue}</td>
+      <td>{currentValue}</td>
+      <td>
+        <button
+          className="btn btn-danger"
+          data-testid="sell"
+          onClick={() => handleRemove(index)}
+        >
+          Sell
+        </button>
+      </td>
+    </tr>
   );
 }

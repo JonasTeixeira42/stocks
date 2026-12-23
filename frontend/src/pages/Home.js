@@ -1,24 +1,46 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import StockCard from "../components/StockCard";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { changeData } from "../app/stockSlice";
+import { getStocks } from "../services/requests/stocks";
 
 export default function Home() {
-  const [data, setData] = useState([]);
+  // const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
+
+  const data = useSelector((state) => state.stock.value);
   const dispatch = useDispatch();
 
   const handleSearch = (e) => {
     setSearch(e.target.value);
   };
 
-  async function getData() {
-    //fetch stocks
-  }
+  // async function getData() {
+  //   //fetch stocks
+  // }
 
   useEffect(() => {
-    // use setinterval to fetch data and setdata for every 1000 ms
+    let ignore = false;
+
+    const interval = setInterval(() => {
+      getStocks().then((response) => {
+        if (ignore) return;
+
+        const indexedStocks = response.stocks.map((stock, index) => ({
+          ...stock,
+          id: index,
+        }));
+
+        // setData(response.stocks);
+        dispatch(changeData(indexedStocks));
+      });
+    }, 1000);
+
+    return () => {
+      ignore = true;
+      clearInterval(interval);
+    };
   }, []);
 
   return (
@@ -45,10 +67,22 @@ export default function Home() {
         <div className="row">
           {data.map((value) => {
             if (search == "") {
-              return <StockCard value={value} data-testid={value.company} />;
+              return (
+                <StockCard
+                  key={value.company}
+                  value={value}
+                  data-testid={value.company}
+                />
+              );
             } else {
               if (value.company.toLowerCase().includes(search)) {
-                return <StockCard value={value} data-testid={value.company} />;
+                return (
+                  <StockCard
+                    key={value.company}
+                    value={value}
+                    data-testid={value.company}
+                  />
+                );
               }
             }
           })}

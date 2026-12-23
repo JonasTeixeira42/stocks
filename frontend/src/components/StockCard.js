@@ -7,7 +7,31 @@ export default function StockCard(props) {
   const [quantity, setQuantity] = useState(0);
   const dispatch = useDispatch();
 
-  function disabled() {}
+  function disabled() {
+    return quantity <= 0;
+  }
+
+  const handleIncrement = () => {
+    setQuantity((prev) => prev + 1);
+  };
+
+  const handleDecrement = () => {
+    if (quantity < 0) {
+      return;
+    }
+
+    setQuantity((prev) => prev - 1);
+  };
+
+  const handleBuy = () => {
+    dispatch(
+      addStock({
+        company: props.value.company,
+        price: props.value.price,
+        quantity: quantity,
+      }),
+    );
+  };
 
   // Increment button should increment the quantity while decrement button should decrement the quantity
   //buy button should only be enabled if quantity is greater than 0 - compelete disabled function
@@ -33,6 +57,7 @@ export default function StockCard(props) {
           <button
             className="btn btn-primary text-light mx-1"
             data-testid="increment"
+            onClick={handleIncrement}
           >
             Increament
           </button>
@@ -40,6 +65,7 @@ export default function StockCard(props) {
             className="btn btn-primary text-light mx-1"
             disabled={disabled()}
             data-testid="decrement"
+            onClick={handleDecrement}
           >
             Decrement
           </button>
@@ -47,6 +73,7 @@ export default function StockCard(props) {
             className="btn btn-danger mx-auto my-3 buy"
             disabled={disabled()}
             data-testid="buy"
+            onClick={handleBuy}
           >
             Buy
           </button>

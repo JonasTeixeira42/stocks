@@ -4,19 +4,43 @@ import { useState } from "react";
 import { setStock, setQuantity } from "../app/counterSlice";
 
 export default function Form(props) {
+  const [input, setInput] = useState(0);
+  const [error, setError] = useState("");
+
   const dispatch = useDispatch();
   const value = useSelector((state) => state.counter.value);
-  const [input, setInput] = useState(0);
+
+  const quantity = value[props.index].quantity;
+
   const handleSell = () => {
     //implement sell functionality
     // add or substact the value in user funds, add an alert if user try to sell more than the stock he owns
+    if (input > quantity) {
+      setError("You cannot sell more stocks than you own.");
+
+      return;
+    }
+
+    const newQuantity = quantity - input;
+
+    dispatch(setQuantity({ index: props.index, quantity: newQuantity }));
 
     props.handleChange();
   };
+
+  const handleChange = (e) => {
+    if (e.target.value < 0) {
+      return;
+    }
+
+    setInput(e.target.value);
+  };
+
   return (
     <>
+      {error && <p>{error}</p>}
       <h1>Company Name :- {value[props.index].company}</h1>
-      <h1>Stocks Owned :- {value[props.index].quantity}</h1>
+      <h1>Stocks Owned :- {quantity}</h1>
       <label>
         <h1>Stocks want to sell :- </h1>
       </label>
@@ -24,9 +48,7 @@ export default function Form(props) {
         type="number"
         value={input}
         placeholder="0"
-        onChange={(e) => {
-          setInput(e.target.value);
-        }}
+        onChange={handleChange}
         data-testid="input-form"
       />
       <br />

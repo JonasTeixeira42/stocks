@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="0" errors="0" time="0.964">
+  <testsuite name="src/tests/sample.test.js" errors="0" failures="0" skipped="0" timestamp="2026-12-23T17:07:24" time="0.677" tests="1">
+    <testcase classname="MyFund Page" name="fundPage" time="0.027">
+    </testcase>
+  </testsuite>
+</testsuites>
