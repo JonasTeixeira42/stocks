@@ -20,17 +20,23 @@ export default function Form(props) {
       return;
     }
 
+    if (!Number.isInteger(input) || input <= 0) {
+      alert(
+        "Please enter a valid number of stocks to sell. It must be a positive integer.",
+      );
+
+      return;
+    }
+
     const newQuantity = quantity - input;
 
     if (newQuantity === 0) {
       const newStock = value.filter((_, i) => i !== props.index);
 
       dispatch(setStock(newStock));
-
-      return;
+    } else {
+      dispatch(setQuantity({ index: props.index, quantity: newQuantity }));
     }
-
-    dispatch(setQuantity({ index: props.index, quantity: newQuantity }));
 
     props.handleChange();
   };

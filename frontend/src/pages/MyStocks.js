@@ -3,16 +3,15 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import Table from "../components/Table";
 import Form from "../components/Form";
+import { sum } from "../utils/number/sum";
 
 export default function MyStocks() {
   const [form, setForm] = useState(0);
   const [index, setIndex] = useState(0);
   const value = useSelector((state) => state.counter.value);
 
-  const sum = value.reduce(
-    (acc, stock) => acc + stock.quantity * stock.price,
-    0,
-  );
+  const total = sum(value);
+
   const handleRemove = (i) => {
     setIndex(i);
     setForm(1);
@@ -53,7 +52,7 @@ export default function MyStocks() {
                     index={index}
                     handleRemove={handleRemove}
                     data-testid={stock.company}
-                    key={stock.index}
+                    key={index}
                   />
                 );
               })}
@@ -62,7 +61,7 @@ export default function MyStocks() {
                 <td></td>
                 <td></td>
                 <td>
-                  <span data-testid="totalPrice-MyStocks">{sum}</span>
+                  <span data-testid="totalPrice-MyStocks">{total}</span>
                 </td>
                 <td></td>
                 <td></td>

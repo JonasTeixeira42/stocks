@@ -19,13 +19,17 @@ export default function Home() {
     let ignore = false;
 
     const fetchStocks = () => {
-      getStocks().then((response) => {
-        if (ignore) return;
+      getStocks()
+        .then((response) => {
+          if (ignore) return;
 
-        const stocks = response.stocks;
+          const stocks = response.stocks;
 
-        dispatch(changeData(stocks));
-      });
+          dispatch(changeData(stocks));
+        })
+        .catch((error) => {
+          console.error("Error fetching stocks:", error.message);
+        });
     };
 
     fetchStocks();
@@ -64,7 +68,7 @@ export default function Home() {
             if (search == "") {
               return (
                 <StockCard
-                  key={value.id}
+                  key={value.company}
                   value={value}
                   data-testid={value.company}
                 />
@@ -73,7 +77,7 @@ export default function Home() {
               if (value.company.toLowerCase().includes(search.toLowerCase())) {
                 return (
                   <StockCard
-                    key={value.id}
+                    key={value.company}
                     value={value}
                     data-testid={value.company}
                   />
