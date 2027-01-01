@@ -52,7 +52,7 @@ export default function Form(props) {
   };
 
   return (
-    <>
+    <div data-testid="form">
       <h1>Company Name :- {value[props.index].company}</h1>
       <h1>Stocks Owned :- {quantity}</h1>
       <label>
@@ -74,6 +74,6 @@ export default function Form(props) {
         Sell
       </button>
       {/* <h1>Company Name :- {value[props.index].company}</h1> */}
-    </>
+    </div>
   );
 }

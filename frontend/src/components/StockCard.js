@@ -37,7 +37,7 @@ export default function StockCard(props) {
   //buy button should only be enabled if quantity is greater than 0 - compelete disabled function
   // onClick buy button should add quatity using addstock function (already imported)
   return (
-    <div className="col-sm-4 mx-auto my-5">
+    <div className="col-sm-4 mx-auto my-5" data-testid={props.value.company}>
       <div className="card width bg-dark">
         <div className="card-body text-light">
           <h5
